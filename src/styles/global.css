@@ -60,6 +60,8 @@ body {
     font-weight: 500;
     letter-spacing: -0.01em;
     line-height: 0.92;
+    /* Números alinhados à base, na altura das maiúsculas */
+    font-variant-numeric: lining-nums;
 }
 
 /* Mesmo tamanho em todos os títulos de seção */
