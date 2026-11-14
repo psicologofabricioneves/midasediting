@@ -1,22 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-    --color-ink: #0c0b09;
-    --color-soot: #1a1815;
-    --color-lead: #a5a096;
-    --color-bone: #f1ebdd;
-    --color-gold: #c9a24b;
-    --color-gold-soft: #dcc07a;
-    --color-gold-deep: #a88a48;
+    --color-ink: #17100b;
+    --color-soot: #2a1e15;
+    --color-lead: #a8998a;
+    --color-bone: #f3e8d6;
+    --color-gold: #e3b877;
+    --color-gold-soft: #f4d9a0;
+    --color-gold-deep: #7a5230;
+    --color-mocha: #5b4632;
+    --color-amber: #c8792c;
 
     --font-display: var(--font-midas-display);
     --font-body: var(--font-midas-body);
     --font-mono: var(--font-midas-mono);
 }
 
-/* Ouro fosco com reflexo: luz na diagonal e sombra no lado oposto */
+/* Ouro champanhe com sombra âmbar: luz na diagonal e sombra no lado oposto */
 :root {
-    --gold-metal: linear-gradient(125deg, #a67c2e 0%, #d9bb6c 26%, #ecd793 40%, #c9a24b 60%, #9d772d 80%, #d2b261 100%);
+    --gold-metal: linear-gradient(125deg, #b06a26 0%, #d79a52 24%, #f4d9a0 42%, #e0ae6c 60%, #b06a26 82%, #d79a52 100%);
 }
 
 @property --touch-radius {
@@ -55,26 +57,26 @@ body {
 
 .display {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 0.95;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
 }
 
 /* Mesmo tamanho em todos os títulos de seção */
 .title {
-    font-size: 14vw;
+    font-size: 15vw;
     text-wrap: balance;
 }
 
 @media (min-width: 768px) {
     .title {
-        font-size: 10vw;
+        font-size: 11vw;
     }
 }
 
 @media (min-width: 1024px) {
     .title {
-        font-size: 5.8vw;
+        font-size: 6.6vw;
     }
 }
 
@@ -95,7 +97,7 @@ body {
 .eyebrow {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--color-lead);
 }
@@ -103,8 +105,10 @@ body {
 /* Botão principal */
 .btn {
     display: inline-block;
-    padding: 0.9rem 1.5rem;
-    font-weight: 600;
+    padding: 0.9rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
     background: var(--gold-metal);
     color: var(--color-ink);
     transition: background-color 0.2s, color 0.2s;
@@ -215,7 +219,7 @@ body {
 
 #tc-fill {
     width: calc(var(--p) * 100%);
-    background: linear-gradient(to right, #a67c2e, #d9bb6c);
+    background: linear-gradient(to right, #b06a26, #e3b877);
 }
 
 #tc-thumb {
@@ -244,34 +248,77 @@ body {
     color: var(--color-gold);
 }
 
-/* Fim da página: folha de ouro fosca, com o mesmo reflexo diagonal */
+/* Fim da página: do mocha ao âmbar, com um foco de luz champanhe */
 .gold-leaf {
     position: relative;
-    background: linear-gradient(to bottom, var(--color-gold-deep), #bd9d57);
+    background:
+        radial-gradient(ellipse 55% 55% at 75% 40%, rgb(244 217 160 / 0.5), transparent 70%),
+        linear-gradient(to bottom, var(--color-gold-deep) 0%, #a3662c 35%, var(--color-amber) 70%, #d99b55 100%);
 }
 
-.gold-leaf > * {
+.gold-leaf > :not(.beams) {
     position: relative;
     z-index: 1;
 }
 
-.gold-leaf::before,
 .gold-leaf::after {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
+    background-image: url("../assets/ui/noise.webp");
+    opacity: 0.06;
     /* Some no topo para não marcar emenda com o degradê anterior */
     mask-image: linear-gradient(to bottom, transparent, black 35%);
 }
 
-.gold-leaf::before {
-    background: linear-gradient(125deg, transparent 12%, rgb(255 236 180 / 0.34) 36%, transparent 58%, rgb(80 55 15 / 0.24) 80%, rgb(255 236 180 / 0.14) 100%);
+/* Feixes de luz dourada descendo na diagonal */
+.beams {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
 }
 
-.gold-leaf::after {
-    background-image: url("../assets/ui/noise.webp");
-    opacity: 0.06;
+.beams::before {
+    content: "";
+    position: absolute;
+    inset: -10% -10% 0 -10%;
+    background:
+        linear-gradient(115deg, transparent 18%, rgb(244 217 160 / 0.22) 21%, transparent 25%),
+        linear-gradient(115deg, transparent 29%, rgb(244 217 160 / 0.14) 33%, transparent 38%),
+        linear-gradient(115deg, transparent 44%, rgb(200 121 44 / 0.22) 47%, transparent 52%),
+        linear-gradient(115deg, transparent 58%, rgb(244 217 160 / 0.16) 61%, transparent 65%),
+        linear-gradient(115deg, transparent 72%, rgb(244 217 160 / 0.1) 75%, transparent 79%);
+    filter: blur(12px);
+    mask-image: radial-gradient(ellipse 85% 90% at 40% 0%, black 20%, transparent 85%);
+}
+
+.beams::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 45% at 35% 0%, rgb(244 217 160 / 0.16), transparent 75%);
+}
+
+/* Legendas pequenas com tracinho embaixo */
+.caption {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    line-height: 1.7;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-bone);
+    opacity: 0.85;
+}
+
+.caption::after {
+    content: "";
+    display: block;
+    width: 1.75rem;
+    height: 1px;
+    margin-top: 0.75rem;
+    background: currentColor;
 }
 
 /* Curva de retenção desenhada conforme a rolagem */
@@ -312,4 +359,9 @@ dialog.player::backdrop {
     .curve-line {
         stroke-dashoffset: 0;
     }
+}
+
+/* No fim, a luz só começa depois da emenda com o degradê de cima */
+.gold-leaf .beams {
+    mask-image: linear-gradient(to bottom, transparent, black 30%);
 }

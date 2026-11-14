@@ -10,10 +10,10 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: "Bodoni Moda",
+      name: "Cormorant Garamond",
       cssVariable: "--font-midas-display",
       fallbacks: ["Georgia", "serif"],
-      weights: [400],
+      weights: [500, 600],
       styles: ["normal"],
     },
     {

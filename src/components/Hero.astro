@@ -1,11 +1,41 @@
-<section data-chapter="Hook" class="relative min-h-svh flex flex-col justify-center pt-20 md:pt-24 pb-16">
-    <div class="px-5 md:px-10 grid lg:grid-cols-[5fr_7fr] lg:grid-rows-[auto_1fr] gap-x-10 gap-y-6 lg:gap-y-8">
-        <h1 class="display title">
-            Your footage,<br />
-            turned to <span class="gold-word">gold.</span>
-        </h1>
+---
+const index = [
+    { n: "01", href: "#work", label: "Work" },
+    { n: "02", href: "#method", label: "Method" },
+    { n: "03", href: "#end", label: "Contact" },
+];
+---
 
-        <figure class="lg:col-start-2 lg:row-start-1 lg:row-span-2">
+<section data-chapter="Hook" class="hero relative min-h-svh flex flex-col justify-center pt-28 md:pt-32 pb-20 overflow-hidden">
+    <div class="beams" aria-hidden="true"></div>
+
+    <div class="relative px-5 md:px-10 grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)_auto] lg:grid-rows-[auto_auto] items-center gap-x-10 gap-y-8">
+        <div class="relative z-10 flex flex-col gap-8 md:gap-10 lg:self-end">
+            <p class="caption">The Midas<br />touch</p>
+
+            <h1 class="display title hero-title relative uppercase">
+                Your footage,<br />
+                turned to<br class="hidden lg:block" />
+                <span class="relative inline-block">
+                    <span class="gold-word">gold.</span>
+                    <span class="star absolute -right-[0.45em] top-[0.1em] text-[0.28em] text-gold-soft" aria-hidden="true">✦</span>
+                </span>
+                {/* Arabesco fino que nasce embaixo do título e sobe atrás do ouro */}
+                <svg class="flourish absolute pointer-events-none" viewBox="0 0 600 220" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="flourish-gold" x1="0" x2="1">
+                            <stop offset="0" stop-color="#b06a26" stop-opacity="0" />
+                            <stop offset=".35" stop-color="#d79a52" />
+                            <stop offset=".7" stop-color="#f4d9a0" />
+                            <stop offset="1" stop-color="#d79a52" stop-opacity="0" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M4 204 C 150 216, 310 206, 430 168 C 500 146, 556 116, 540 96 C 524 76, 480 98, 498 124 C 514 146, 566 142, 596 116" stroke="url(#flourish-gold)" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+            </h1>
+        </div>
+
+        <figure class="relative lg:col-start-2 lg:row-start-1 lg:row-span-2">
             <video
                 data-src="/videos/reel.mp4"
                 poster="/videos/reel-poster.webp"
@@ -14,18 +44,70 @@
                 playsinline
                 preload="none"
                 aria-label="Fast montage of clips from videos edited by Midas"
-                class="w-full aspect-video object-cover bg-soot"
+                class="reel w-full aspect-video object-cover bg-soot"
             ></video>
         </figure>
 
-        <div class="flex flex-col gap-6 lg:self-end">
-            <p class="text-lg md:text-xl leading-snug max-w-sm">
-                I'm Midas. Like the king, everything I touch turns to gold.
-            </p>
-            <div class="flex flex-wrap gap-3">
-                <a href="#end" class="btn">Work with me</a>
-                <a href="#work" class="btn btn-ghost">See the work</a>
+        <div class="relative z-10 flex flex-col gap-8 lg:self-start">
+            <p class="caption">Like the king,<br />everything I touch<br />turns to gold</p>
+
+            <div>
+                <a href="#work" class="inline-flex items-center gap-3 rounded-full border border-bone/40 px-6 py-3 text-[0.68rem] uppercase tracking-[0.28em] transition-colors hover:border-gold hover:text-gold">
+                    See the work <span aria-hidden="true">→</span>
+                </a>
             </div>
         </div>
+        <aside class="hidden lg:flex lg:col-start-3 lg:row-start-1 lg:row-span-2 flex-col justify-between self-stretch gap-16 py-4">
+            <nav class="flex gap-4 self-end" aria-label="Sections">
+                <ol class="flex flex-col gap-3 font-mono text-[0.68rem] text-right">
+                    {index.map((item, i) => (
+                        <li><a href={item.href} aria-label={item.label} class:list={["transition-colors hover:text-gold", i === 0 ? "text-bone" : "text-bone/40"]}>{item.n}</a></li>
+                    ))}
+                </ol>
+                <span class="relative w-px bg-bone/20" aria-hidden="true"><span class="absolute top-0 inset-x-0 h-1/3 bg-gold"></span></span>
+            </nav>
+            <p class="caption">Long form<br />Short form</p>
+            <p class="caption">Edited by<br />a psychologist</p>
+        </aside>
     </div>
 </section>
+
+<style>
+    /* Fundo quente: luz âmbar vindo do alto, à direita, e sombra mocha */
+    .hero {
+        background:
+            radial-gradient(ellipse 60% 70% at 70% 10%, rgb(200 121 44 / 0.28), transparent 70%),
+            radial-gradient(ellipse 50% 60% at 20% 0%, rgb(91 70 50 / 0.55), transparent 75%),
+            linear-gradient(to bottom, transparent 70%, var(--color-ink));
+    }
+
+    .hero-title {
+        color: var(--color-bone);
+    }
+
+    @media (min-width: 1024px) {
+        .hero-title {
+            font-size: 5.2vw;
+            text-wrap: nowrap;
+        }
+    }
+
+    .flourish {
+        display: none;
+        left: -4%;
+        bottom: -0.35em;
+        width: 105%;
+        z-index: -1;
+    }
+
+    @media (min-width: 1024px) {
+        .flourish {
+            display: block;
+        }
+    }
+
+    /* O reel se funde ao fundo, como uma figura iluminada */
+    .reel {
+        mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, black 62%, transparent 100%);
+    }
+</style>
