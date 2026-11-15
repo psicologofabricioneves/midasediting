@@ -73,12 +73,27 @@ const index = [
 </section>
 
 <style>
-    /* Fundo quente: luz âmbar vindo do alto, à direita, e sombra mocha */
+    /* Fundo da referência: mocha com faixas de luz âmbar na diagonal, escurecendo no fim */
     .hero {
         background:
-            radial-gradient(ellipse 60% 70% at 70% 10%, rgb(200 121 44 / 0.28), transparent 70%),
-            radial-gradient(ellipse 50% 60% at 20% 0%, rgb(91 70 50 / 0.55), transparent 75%),
-            linear-gradient(to bottom, transparent 70%, var(--color-ink));
+            linear-gradient(to bottom, transparent 72%, var(--color-ink)),
+            radial-gradient(ellipse 55% 65% at 78% 30%, rgb(214 140 66 / 0.45), transparent 70%),
+            linear-gradient(118deg, #2a1d13 0%, #3d2b1d 28%, #5b4632 48%, #8a5a2e 66%, #6b4a2f 82%, #3d2b1d 100%);
+    }
+
+    .hero .beams::before {
+        background:
+            linear-gradient(118deg, transparent 30%, rgb(200 121 44 / 0.45) 36%, transparent 42%),
+            linear-gradient(118deg, transparent 44%, rgb(244 217 160 / 0.22) 48%, transparent 52%),
+            linear-gradient(118deg, transparent 54%, rgb(200 121 44 / 0.5) 60%, transparent 66%),
+            linear-gradient(118deg, transparent 68%, rgb(244 217 160 / 0.2) 71%, transparent 74%),
+            linear-gradient(118deg, transparent 76%, rgb(200 121 44 / 0.35) 80%, transparent 85%);
+        filter: blur(22px);
+        mask-image: none;
+    }
+
+    .hero .beams::after {
+        background: radial-gradient(ellipse 40% 50% at 72% 18%, rgb(244 217 160 / 0.18), transparent 75%);
     }
 
     .hero-title {
