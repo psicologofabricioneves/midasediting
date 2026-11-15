@@ -2,6 +2,7 @@
 
 @theme {
     --color-ink: #17100b;
+    --color-depth: #2b1e14;
     --color-soot: #2a1e15;
     --color-lead: #a8998a;
     --color-bone: #f3e8d6;
@@ -29,12 +30,13 @@
 
 html {
     scroll-behavior: smooth;
-    background: var(--color-ink);
+    background: var(--color-depth);
 }
 
 body {
     /* A página esquenta aos poucos até virar ouro no fim */
-    background: color-mix(in oklab, var(--color-ink), var(--color-gold) calc(var(--scroll, 0) * 15%));
+    background: color-mix(in oklab, var(--color-depth), var(--color-gold) calc(var(--scroll, 0) * 15%));
+    position: relative;
     color: var(--color-bone);
     font-family: var(--font-body);
     padding-bottom: 3rem;
@@ -301,6 +303,30 @@ body {
     position: absolute;
     inset: 0;
     background: radial-gradient(ellipse 50% 45% at 35% 0%, rgb(244 217 160 / 0.16), transparent 75%);
+}
+
+/* Fundo do mar: a luz da referência entra pelo topo e some com a profundidade até tudo ficar marrom */
+.ambient {
+    background:
+        radial-gradient(ellipse 55% 30% at 78% 12%, rgb(214 140 66 / 0.45), transparent 70%),
+        linear-gradient(160deg, #2a1d13 0%, #3d2b1d 12%, #5b4632 24%, #8a5a2e 34%, #6b4a2f 46%, var(--color-depth) 70%);
+    mask-image: linear-gradient(to bottom, black 25%, transparent 100%);
+}
+
+.ambient .beams::before {
+    inset: 0 -30%;
+    background:
+        linear-gradient(105deg, transparent 30%, rgb(200 121 44 / 0.45) 34%, transparent 38%),
+        linear-gradient(105deg, transparent 42%, rgb(244 217 160 / 0.22) 45%, transparent 48%),
+        linear-gradient(105deg, transparent 51%, rgb(200 121 44 / 0.5) 55%, transparent 59%),
+        linear-gradient(105deg, transparent 62%, rgb(244 217 160 / 0.2) 64%, transparent 66%),
+        linear-gradient(105deg, transparent 69%, rgb(200 121 44 / 0.35) 72%, transparent 76%);
+    filter: blur(22px);
+    mask-image: none;
+}
+
+.ambient .beams::after {
+    background: radial-gradient(ellipse 40% 20% at 72% 6%, rgb(244 217 160 / 0.18), transparent 75%);
 }
 
 /* Legendas pequenas com tracinho embaixo */
