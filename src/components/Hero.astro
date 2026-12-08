@@ -56,7 +56,7 @@ const index = [
                 </a>
             </div>
         </div>
-        <aside class="hidden lg:flex lg:col-start-3 lg:row-start-1 lg:row-span-2 flex-col justify-between self-stretch gap-16 py-4">
+        <aside class="hidden lg:flex lg:col-start-3 lg:row-start-1 flex-col self-stretch pt-4">
             <nav class="flex gap-4 self-end" aria-label="Sections">
                 <ol class="flex flex-col gap-3 font-mono text-[0.68rem] text-right">
                     {index.map((item, i) => (
@@ -65,8 +65,9 @@ const index = [
                 </ol>
                 <span class="relative w-px bg-bone/20" aria-hidden="true"><span class="absolute top-0 inset-x-0 h-1/3 bg-gold"></span></span>
             </nav>
-            <p class="caption">Long form<br />Short form</p>
         </aside>
+        {/* Mesma linha do "Edited by a psychologist" */}
+        <p class="caption hidden lg:block lg:col-start-3 lg:row-start-2 lg:self-start">Long form<br />Short form</p>
     </div>
 </section>
 
