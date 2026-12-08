@@ -9,8 +9,6 @@ const index = [
 <section data-chapter="Hook" class="hero relative min-h-svh flex flex-col justify-center pt-28 md:pt-32 pb-20 overflow-hidden">
     <div class="relative px-5 md:px-10 grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)_auto] lg:grid-rows-[auto_auto] items-center gap-x-10 gap-y-8">
         <div class="relative z-10 flex flex-col gap-8 md:gap-10 lg:self-end">
-            <p class="caption">The Midas<br />touch</p>
-
             <h1 class="display title hero-title relative uppercase">
                 Your footage,<br />
                 turned to{" "}<br class="hidden lg:block" />
@@ -44,17 +42,13 @@ const index = [
                 aria-label="Montage of motion graphics animated by Midas"
                 class="reel relative z-[1] w-full aspect-video object-cover bg-soot"
             ></video>
-            {/* Raio de luz que desce do alto e encosta no reel */}
-            <div class="reel-light" aria-hidden="true">
-                <span class="shaft shaft-a"></span>
-                <span class="shaft shaft-b"></span>
-                <span class="shaft shaft-c"></span>
-            </div>
-            <div class="reel-glow" aria-hidden="true"></div>
+            {/* Raio de luz: desce na mesma inclinação dos feixes do fundo e bate na borda de cima do reel */}
+            <div class="reel-light" aria-hidden="true"><span class="ray"></span><span class="ray ray-core"></span><span class="splash"></span></div>
+            <div class="reel-wash" aria-hidden="true"></div>
         </figure>
 
         <div class="relative z-10 flex flex-col gap-8 lg:self-start">
-            <p class="caption">Like the king,<br />everything I touch<br />turns to gold</p>
+            <p class="caption">Edited by<br />a psychologist</p>
 
             <div>
                 <a href="#work" class="inline-flex items-center gap-3 rounded-full border border-bone/40 px-6 py-3 text-[0.68rem] uppercase tracking-[0.28em] transition-colors hover:border-gold hover:text-gold">
@@ -72,7 +66,6 @@ const index = [
                 <span class="relative w-px bg-bone/20" aria-hidden="true"><span class="absolute top-0 inset-x-0 h-1/3 bg-gold"></span></span>
             </nav>
             <p class="caption">Long form<br />Short form</p>
-            <p class="caption">Edited by<br />a psychologist</p>
         </aside>
     </div>
 </section>
@@ -110,70 +103,67 @@ const index = [
         outline-offset: -1px;
         box-shadow:
             0 30px 60px -20px rgb(0 0 0 / 0.55),
-            0 0 60px -10px rgb(200 121 44 / 0.45);
+            0 -10px 50px -18px rgb(244 217 160 / 0.45);
     }
 
-    /* Raio de luz: feixes âmbar/champanhe vindo do alto à direita e tocando o reel */
+    /* Raio de luz: mesma inclinação dos feixes do fundo (105deg = 15deg da vertical), vindo do alto à direita.
+       Fica atrás do reel e termina na borda de cima, onde a luz bate. */
     .reel-light {
         position: absolute;
-        left: -10%;
-        right: -45%;
-        top: -140%;
-        bottom: -10%;
+        left: 0;
+        right: 0;
+        bottom: calc(100% - 2px);
+        height: 120vh;
         pointer-events: none;
         z-index: 0;
         mix-blend-mode: screen;
-        overflow: visible;
     }
 
-    .shaft {
+    .ray {
         position: absolute;
-        top: 0;
-        height: 115%;
-        transform-origin: top center;
-        transform: rotate(28deg);
-        filter: blur(14px);
-        border-radius: 50%;
+        bottom: 0;
+        left: 46%;
+        width: 40%;
+        height: 100%;
+        transform-origin: bottom center;
+        transform: skewX(-15deg);
+        background: linear-gradient(to top, rgb(244 217 160 / 0.5), rgb(214 140 66 / 0.35) 35%, rgb(200 121 44 / 0.12) 75%, transparent);
+        filter: blur(18px);
+        mask-image: linear-gradient(to right, transparent, black 25%, black 75%, transparent);
     }
 
-    .shaft-a {
-        right: 26%;
-        width: 22%;
-        background: linear-gradient(to bottom, rgb(244 217 160 / 0) 0%, rgb(244 217 160 / 0.55) 45%, rgb(244 217 160 / 0.35) 75%, rgb(244 217 160 / 0) 100%);
+    .ray-core {
+        left: 56%;
+        width: 16%;
+        background: linear-gradient(to top, rgb(255 238 204 / 0.6), rgb(244 217 160 / 0.3) 40%, transparent 85%);
+        filter: blur(10px);
     }
 
-    .shaft-b {
-        right: 14%;
-        width: 9%;
-        background: linear-gradient(to bottom, rgb(255 236 196 / 0) 0%, rgb(255 236 196 / 0.6) 50%, rgb(255 236 196 / 0) 95%);
-        filter: blur(6px);
+    /* Onde a luz encosta: brilho espalhando sobre a borda */
+    .splash {
+        position: absolute;
+        bottom: -30px;
+        left: 40%;
+        width: 52%;
+        height: 70px;
+        background: radial-gradient(ellipse at center, rgb(255 236 196 / 0.55), rgb(200 121 44 / 0.2) 45%, transparent 70%);
+        filter: blur(8px);
     }
 
-    .shaft-c {
-        right: 40%;
-        width: 14%;
-        background: linear-gradient(to bottom, rgb(200 121 44 / 0) 0%, rgb(200 121 44 / 0.5) 50%, rgb(200 121 44 / 0) 95%);
-        filter: blur(20px);
-    }
-
-    /* Onde a luz bate: brilho champanhe no canto do reel */
-    .reel-glow {
+    /* A luz lava a borda de cima e vai perdendo força pelas curvas e laterais; embaixo fica a sombra do próprio vídeo */
+    .reel-wash {
         position: absolute;
         inset: 0;
+        z-index: 2;
         border-radius: 0.75rem;
         pointer-events: none;
-        z-index: 3;
         mix-blend-mode: screen;
         background:
-            radial-gradient(ellipse 45% 55% at 78% 0%, rgb(244 217 160 / 0.22), transparent 70%),
-            linear-gradient(205deg, rgb(200 121 44 / 0.12), transparent 35%);
-        box-shadow: inset 0 1px 0 rgb(255 236 196 / 0.55), inset -1px 0 0 rgb(244 217 160 / 0.25);
+            linear-gradient(to bottom, rgb(255 236 196 / 0.55) 0, rgb(244 217 160 / 0.22) 5%, rgb(200 121 44 / 0.06) 16%, transparent 28%),
+            linear-gradient(to left, rgb(244 217 160 / 0.35) 0, rgb(200 121 44 / 0.08) 4%, transparent 9%),
+            linear-gradient(to right, rgb(244 217 160 / 0.25) 0, rgb(200 121 44 / 0.06) 3%, transparent 7%);
+        box-shadow: inset 0 1.5px 0 rgb(255 240 210 / 0.8), inset -1px 0 0 rgb(244 217 160 / 0.45), inset 1px 0 0 rgb(244 217 160 / 0.3);
+        mask-image: radial-gradient(ellipse 75% 130% at 66% 0%, black 20%, rgb(0 0 0 / 0.45) 55%, transparent 85%);
     }
 
-    @media (max-width: 1023px) {
-        .reel-light {
-            top: -90%;
-            right: -20%;
-        }
-    }
 </style>
