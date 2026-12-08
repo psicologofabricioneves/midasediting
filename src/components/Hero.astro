@@ -42,8 +42,15 @@ const index = [
                 playsinline
                 preload="none"
                 aria-label="Montage of motion graphics animated by Midas"
-                class="reel w-full aspect-video object-cover bg-soot"
+                class="reel relative z-[1] w-full aspect-video object-cover bg-soot"
             ></video>
+            {/* Raio de luz que desce do alto e encosta no reel */}
+            <div class="reel-light" aria-hidden="true">
+                <span class="shaft shaft-a"></span>
+                <span class="shaft shaft-b"></span>
+                <span class="shaft shaft-c"></span>
+            </div>
+            <div class="reel-glow" aria-hidden="true"></div>
         </figure>
 
         <div class="relative z-10 flex flex-col gap-8 lg:self-start">
@@ -101,6 +108,72 @@ const index = [
         border-radius: 0.75rem;
         outline: 1px solid rgb(243 232 214 / 0.18);
         outline-offset: -1px;
-        box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.55);
+        box-shadow:
+            0 30px 60px -20px rgb(0 0 0 / 0.55),
+            0 0 60px -10px rgb(200 121 44 / 0.45);
+    }
+
+    /* Raio de luz: feixes âmbar/champanhe vindo do alto à direita e tocando o reel */
+    .reel-light {
+        position: absolute;
+        left: -10%;
+        right: -45%;
+        top: -140%;
+        bottom: -10%;
+        pointer-events: none;
+        z-index: 0;
+        mix-blend-mode: screen;
+        overflow: visible;
+    }
+
+    .shaft {
+        position: absolute;
+        top: 0;
+        height: 115%;
+        transform-origin: top center;
+        transform: rotate(28deg);
+        filter: blur(14px);
+        border-radius: 50%;
+    }
+
+    .shaft-a {
+        right: 26%;
+        width: 22%;
+        background: linear-gradient(to bottom, rgb(244 217 160 / 0) 0%, rgb(244 217 160 / 0.55) 45%, rgb(244 217 160 / 0.35) 75%, rgb(244 217 160 / 0) 100%);
+    }
+
+    .shaft-b {
+        right: 14%;
+        width: 9%;
+        background: linear-gradient(to bottom, rgb(255 236 196 / 0) 0%, rgb(255 236 196 / 0.6) 50%, rgb(255 236 196 / 0) 95%);
+        filter: blur(6px);
+    }
+
+    .shaft-c {
+        right: 40%;
+        width: 14%;
+        background: linear-gradient(to bottom, rgb(200 121 44 / 0) 0%, rgb(200 121 44 / 0.5) 50%, rgb(200 121 44 / 0) 95%);
+        filter: blur(20px);
+    }
+
+    /* Onde a luz bate: brilho champanhe no canto do reel */
+    .reel-glow {
+        position: absolute;
+        inset: 0;
+        border-radius: 0.75rem;
+        pointer-events: none;
+        z-index: 3;
+        mix-blend-mode: screen;
+        background:
+            radial-gradient(ellipse 45% 55% at 78% 0%, rgb(244 217 160 / 0.22), transparent 70%),
+            linear-gradient(205deg, rgb(200 121 44 / 0.12), transparent 35%);
+        box-shadow: inset 0 1px 0 rgb(255 236 196 / 0.55), inset -1px 0 0 rgb(244 217 160 / 0.25);
+    }
+
+    @media (max-width: 1023px) {
+        .reel-light {
+            top: -90%;
+            right: -20%;
+        }
     }
 </style>
