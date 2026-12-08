@@ -42,8 +42,8 @@ const index = [
                 aria-label="Montage of motion graphics animated by Midas"
                 class="reel relative z-[1] w-full aspect-video object-cover bg-soot"
             ></video>
-            {/* Raio de luz: desce na mesma inclinação dos feixes do fundo e bate na borda de cima do reel */}
-            <div class="reel-light" aria-hidden="true"><span class="ray"></span><span class="ray ray-core"></span><span class="splash"></span></div>
+            {/* Leque de luz vindo do alto à direita (mesma fonte dos feixes do fundo) e batendo no reel */}
+            <div class="reel-light" aria-hidden="true"><span class="fan"></span><span class="fan fan-soft"></span></div>
             <div class="reel-wash" aria-hidden="true"></div>
         </figure>
 
@@ -106,51 +106,44 @@ const index = [
             0 -10px 50px -18px rgb(244 217 160 / 0.45);
     }
 
-    /* Raio de luz: mesma inclinação dos feixes do fundo (105deg = 15deg da vertical), vindo do alto à direita.
-       Fica atrás do reel e termina na borda de cima, onde a luz bate. */
+    /* Leque de luz como na referência: raios saem de um ponto fora da tela, no alto à direita,
+       e abrem descendo deitados (~40° da vertical), na mesma fonte dos feixes do fundo.
+       Ficam ATRÁS do reel; os que passam do lado somem logo abaixo da borda. */
     .reel-light {
         position: absolute;
-        left: 0;
-        right: 0;
-        bottom: calc(100% - 2px);
-        height: 120vh;
+        left: -40%;
+        right: -60%;
+        top: -160%;
+        bottom: 15%;
         pointer-events: none;
         z-index: 0;
         mix-blend-mode: screen;
+        /* some nas bordas da caixa pra não marcar linha reta */
+        mask-image: linear-gradient(to bottom, black 62%, transparent 100%), linear-gradient(to right, transparent 0%, black 35%);
+        mask-composite: intersect;
     }
 
-    .ray {
+    .fan {
         position: absolute;
-        bottom: 0;
-        left: 46%;
-        width: 40%;
-        height: 100%;
-        transform-origin: bottom center;
-        transform: skewX(-15deg);
-        background: linear-gradient(to top, rgb(244 217 160 / 0.5), rgb(214 140 66 / 0.35) 35%, rgb(200 121 44 / 0.12) 75%, transparent);
-        filter: blur(18px);
-        mask-image: linear-gradient(to right, transparent, black 25%, black 75%, transparent);
+        inset: 0;
+        background: conic-gradient(from 194deg at 85% 0%,
+            transparent 0deg,
+            rgb(244 217 160 / 0.55) 4deg, rgb(255 236 196 / 0.75) 7deg, rgb(244 217 160 / 0.5) 10deg, transparent 14deg,
+            rgb(200 121 44 / 0.45) 17deg, rgb(200 121 44 / 0.55) 21deg, transparent 26deg,
+            rgb(244 217 160 / 0.45) 29deg, rgb(255 236 196 / 0.6) 32deg, rgb(244 217 160 / 0.35) 36deg, transparent 40deg,
+            rgb(200 121 44 / 0.35) 43deg, transparent 49deg,
+            transparent 360deg);
+        filter: blur(14px);
     }
 
-    .ray-core {
-        left: 56%;
-        width: 16%;
-        background: linear-gradient(to top, rgb(255 238 204 / 0.6), rgb(244 217 160 / 0.3) 40%, transparent 85%);
-        filter: blur(10px);
+    /* Névoa larga por trás dos raios, pra luz não parecer recortada */
+    .fan-soft {
+        background: conic-gradient(from 190deg at 85% 0%, transparent 0deg, rgb(214 140 66 / 0.28) 12deg, rgb(244 217 160 / 0.3) 26deg, rgb(214 140 66 / 0.22) 42deg, transparent 56deg, transparent 360deg);
+        filter: blur(30px);
     }
 
-    /* Onde a luz encosta: brilho espalhando sobre a borda */
-    .splash {
-        position: absolute;
-        bottom: -30px;
-        left: 40%;
-        width: 52%;
-        height: 70px;
-        background: radial-gradient(ellipse at center, rgb(255 236 196 / 0.55), rgb(200 121 44 / 0.2) 45%, transparent 70%);
-        filter: blur(8px);
-    }
-
-    /* A luz lava a borda de cima e vai perdendo força pelas curvas e laterais; embaixo fica a sombra do próprio vídeo */
+    /* A luz lava a borda de cima e o lado direito (de onde ela vem) e perde força pelas curvas;
+       o canto de baixo à esquerda fica na sombra da própria imagem */
     .reel-wash {
         position: absolute;
         inset: 0;
@@ -159,11 +152,11 @@ const index = [
         pointer-events: none;
         mix-blend-mode: screen;
         background:
-            linear-gradient(to bottom, rgb(255 236 196 / 0.55) 0, rgb(244 217 160 / 0.22) 5%, rgb(200 121 44 / 0.06) 16%, transparent 28%),
-            linear-gradient(to left, rgb(244 217 160 / 0.35) 0, rgb(200 121 44 / 0.08) 4%, transparent 9%),
-            linear-gradient(to right, rgb(244 217 160 / 0.25) 0, rgb(200 121 44 / 0.06) 3%, transparent 7%);
-        box-shadow: inset 0 1.5px 0 rgb(255 240 210 / 0.8), inset -1px 0 0 rgb(244 217 160 / 0.45), inset 1px 0 0 rgb(244 217 160 / 0.3);
-        mask-image: radial-gradient(ellipse 75% 130% at 66% 0%, black 20%, rgb(0 0 0 / 0.45) 55%, transparent 85%);
+            linear-gradient(to bottom, rgb(255 236 196 / 0.6) 0, rgb(244 217 160 / 0.25) 5%, rgb(200 121 44 / 0.08) 16%, transparent 30%),
+            linear-gradient(to left, rgb(255 236 196 / 0.45) 0, rgb(244 217 160 / 0.15) 4%, transparent 11%),
+            linear-gradient(to right, rgb(244 217 160 / 0.18) 0, transparent 5%);
+        box-shadow: inset 0 1.5px 0 rgb(255 240 210 / 0.85), inset -1.5px 0 0 rgb(255 236 196 / 0.6), inset 1px 0 0 rgb(244 217 160 / 0.2);
+        mask-image: radial-gradient(ellipse 95% 150% at 85% 0%, black 25%, rgb(0 0 0 / 0.45) 60%, transparent 92%);
     }
 
 </style>
