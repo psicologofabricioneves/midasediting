@@ -1,6 +1,8 @@
 ---
 import Chapter from "./Chapter.astro";
 import VideoCard from "./VideoCard.astro";
+import { Image } from "astro:assets";
+import proofShot from "../assets/proof/malcolm-socialblade.png";
 
 // Prova social: mesmo canal, vídeos editados pelo Midas vs. os demais.
 // Números do canal @malcolmcrawford_ (YouTube, dez/2026).
@@ -19,7 +21,8 @@ const videos = [
 const max = Math.max(...videos.map((v) => v.views));
 const fmt = (n: number) => (n >= 10_000 ? `${Math.round(n / 1000)}K` : n >= 1000 ? `${(n / 1000).toFixed(1)}K` : `${n}`);
 
-const subs = { before: "7K", after: "13.3K", period: "2 months" };
+// Social Blade, dez/2026 (print em src/assets/proof).
+const last30 = { subs: "+4.2K", views: "1.6M", total: "13.3K" };
 ---
 
 <Chapter name="Receipts">
@@ -39,13 +42,21 @@ const subs = { before: "7K", after: "13.3K", period: "2 months" };
             </div>
 
             <div class="border-t border-lead/40 pt-6">
-                <p class="eyebrow">Subscribers in {subs.period}</p>
-                <p class="display text-5xl md:text-6xl mt-2">
-                    <span class="text-lead">{subs.before}</span>
-                    <span class="text-gold" aria-hidden="true">→</span>
-                    <span class="sr-only">to</span>
-                    {subs.after}
-                </p>
+                <p class="eyebrow">The channel, last 30 days</p>
+                <div class="flex gap-10 mt-2">
+                    <p>
+                        <span class="display text-5xl md:text-6xl text-gold block">{last30.subs}</span>
+                        <span class="eyebrow">subscribers</span>
+                    </p>
+                    <p>
+                        <span class="display text-5xl md:text-6xl block">{last30.views}</span>
+                        <span class="eyebrow">views</span>
+                    </p>
+                </div>
+                <figure class="mt-6">
+                    <Image src={proofShot} alt={`Social Blade: ${channel.name}, ${last30.total} subscribers, ${last30.subs} subscribers and ${last30.views} views in the last 30 days`} widths={[480, 960]} sizes="(min-width: 1024px) 34vw, 100vw" format="webp" loading="lazy" class="w-full h-auto border border-lead/40" />
+                    <figcaption class="eyebrow mt-2">Source: Social Blade</figcaption>
+                </figure>
                 <a href={channel.url} target="_blank" rel="noopener noreferrer" class="eyebrow inline-block mt-3 hover:text-gold transition-colors">
                     {channel.name} on YouTube ↗
                 </a>
