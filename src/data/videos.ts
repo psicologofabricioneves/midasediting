@@ -4,9 +4,9 @@
 // featured: false -> aparece só em /works
 
 export const longForm = [
-  { youtubeId: "lgcm4pJA9Ms", title: "Talking Head", client: "Codex", featured: true },
+  { youtubeId: "FR02dk6Wi6M", title: "Talking Head", client: "Shane", featured: true },
   { youtubeId: "7ubNn84pf20", title: "Documentary", client: "Tom Holland's Life", featured: true },
-  { youtubeId: "d-t9YbVNNHk", title: "IRL Roundtable", client: "Find the Anime Hater", featured: true },
+  { youtubeId: "yaqTldnFU2c", title: "IRL Roundtable", client: "Find the Anime Hater", featured: true },
   { youtubeId: "JcDLZtfOQJA", title: "Gaming Content", client: "House of the Locust", featured: true },
 ];
 
